@@ -75,7 +75,7 @@
     <string name="in_call_text">Android gives other apps only silence while you are in a call. Record when it is over.</string>
     <string name="saved">Recording saved</string>
     <string name="saved_full">Saved. The recording ended because the storage is full.</string>
-    <string name="saved_broken">Saved up to where the microphone stopped working</string>
+    <string name="saved_broken">The recording ended early. What there was of it is saved.</string>
     <string name="saved_late">Recorder was closed while it recorded. Everything up to then is saved.</string>
     <string name="not_saved">The recording is not saved yet</string>
     <string name="kept_full">It is not lost, but the storage is too full to save it. Make room, then try again in the app.</string>

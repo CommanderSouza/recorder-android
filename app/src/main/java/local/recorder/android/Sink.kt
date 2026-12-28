@@ -65,8 +65,10 @@ class AacSink(private val out: FileOutputStream, private val rate: Int, private 
 
     override fun write(sound: ByteArray, count: Int) {
         var at = 0
+        var since = System.nanoTime()
         while (at < count) {
             val index = codec.dequeueInputBuffer(WAIT)
+            if (index >= 0) since = System.nanoTime() else if (System.nanoTime() - since > STUCK) throw IOException("The encoder takes nothing more")
             if (index >= 0) {
                 val buffer = codec.getInputBuffer(index)!!
                 buffer.clear()
@@ -118,7 +120,7 @@ class AacSink(private val out: FileOutputStream, private val rate: Int, private 
     }
 
     private fun end() {
-        val until = System.nanoTime() + 2_000_000_000
+        val until = System.nanoTime() + STUCK
         var asked = false
         while (System.nanoTime() < until) {
             if (!asked) {
@@ -136,5 +138,8 @@ class AacSink(private val out: FileOutputStream, private val rate: Int, private 
     private companion object {
         /** In µs. */
         const val WAIT = 10_000L
+
+        /** In ns. */
+        const val STUCK = 2_000_000_000L
     }
 }

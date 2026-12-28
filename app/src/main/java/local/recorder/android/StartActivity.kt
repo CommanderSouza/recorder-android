@@ -39,7 +39,6 @@ class StartActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setShowWhenLocked(true)
         setContent { trouble?.let { EscaleTheme { Explain(it) } } }
         if (savedInstanceState != null) return // The question for the permission is still there
         if (has(permission.RECORD_AUDIO)) begin() else ask.launch(arrayOf(permission.RECORD_AUDIO, permission.POST_NOTIFICATIONS))

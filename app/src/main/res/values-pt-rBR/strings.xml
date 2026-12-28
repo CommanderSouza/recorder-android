@@ -75,7 +75,7 @@
     <string name="in_call_text">O Android só dá silêncio aos outros apps durante uma ligação. Grave quando ela terminar.</string>
     <string name="saved">Gravação salva</string>
     <string name="saved_full">Salva. A gravação terminou porque o armazenamento está cheio.</string>
-    <string name="saved_broken">Salva até onde o microfone parou de funcionar</string>
+    <string name="saved_broken">A gravação terminou antes da hora. O que havia dela está salvo.</string>
     <string name="saved_late">O Gravador foi fechado enquanto gravava. Tudo até ali está salvo.</string>
     <string name="not_saved">A gravação ainda não foi salva</string>
     <string name="kept_full">Ela não foi perdida, mas falta espaço para salvar. Libere espaço e tente de novo no app.</string>

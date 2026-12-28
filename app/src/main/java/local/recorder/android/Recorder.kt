@@ -172,7 +172,8 @@ object Recorder {
     private fun ended(take: Take?, name: String, end: End, length: Long) {
         now.update { it.copy(phase = Phase.Saving, elapsed = length) }
         when {
-            take == null -> done.tryEmit(Finished(Outcome.Empty, end, name, 0))
+            take == null && !discard -> done.tryEmit(Finished(Outcome.Empty, end, name, 0))
+            take == null -> {}
             discard -> takes.discard(take)
             else -> save(place?.let { takes.rename(take, Names.of(it, LocalDateTime.ofInstant(Instant.ofEpochMilli(take.started), ZoneId.systemDefault()))) } ?: take, end, length)
         }
