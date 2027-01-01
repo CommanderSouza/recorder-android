@@ -48,9 +48,19 @@ process that ends in the middle (WAV and AAC, with a torn end), no room for the 
 Android's media store is a stand-in there (`FakeMediaStore`), and so are the microphone and the encoder. The screens were looked
 at in light and dark, square and round. The release build is made without an error (2.5 MB, unsigned).
 
+## Test build 1, 2026-12-31
+
+He asked for APKs to try: `recorder-test-1.apk`, the debug build `local.recorder.android.debug` with Android's debug mode off, as that makes an app slow, signed with a key made for the test (`adb run-as` needs a normal debug build,
+and one signed with another key goes on only after this one is removed). It follows **the Escale he has
+at home**, 0.27.0: `EscaleTheme.kt` is the copy of Camera and Files, in which a debug app asks the Escale that is the home screen. A release asks as before; take it into Escale's reference copy, or drop it here.
+That Escale knows nothing of this app yet, so its widgets and search wait for `duet/companions`. Besides, a row without an action no longer swallows taps (`Line` in `Look.kt`), which Files had on a phone. All tests of the app passed again.
+
+Started for the first time, on an emulator (Android 16, x86-64, very slow). It records with Android's microphone and encoder, and the M4A is in the media store with the right length. **Found and fixed:** beside each other, *Pause* and *Save* were cut off ("Pa…"), as
+Material's buttons keep 24 dp free on each side. Not tried: everything with the screen off, calls, the tile, playing.
+
 ## Never tried
 
-**Nothing ran on a phone or an emulator.** Most doubtful, the first ones first:
+**Nothing ran on a phone**, and on an emulator only what stands above. Most doubtful, the first ones first:
 
 1. `PhoneMicrophone` and `AacSink`: the real microphone and the real AAC encoder.
 2. The service getting the microphone when `StartActivity` began it: from the tile, from Escale's widget, from the lock screen.
