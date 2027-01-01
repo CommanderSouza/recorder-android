@@ -164,7 +164,9 @@ fun Act(text: String, @DrawableRes icon: Int?, modifier: Modifier = Modifier, ma
         }
         Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-    if (main) Button(onClick, size, enabled, shape, content = content) else FilledTonalButton(onClick, size, enabled, shape, content = content)
+    // Three stand side by side while it records: Material's 24 dp would leave no room for their words
+    val room = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    if (main) Button(onClick, size, enabled, shape, contentPadding = room, content = content) else FilledTonalButton(onClick, size, enabled, shape, contentPadding = room, content = content)
 }
 
 /** An empty screen, as Escale's: an icon, a line, and a button for the next step. */
